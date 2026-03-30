@@ -1,0 +1,14 @@
+{% for c in data %}
+<div class="card mb-3 border-start border-primary border-4 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <h5 class="card-title">{{ c.title }}</h5>
+            <span class="badge {% if c.status == 'Pending' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+                {{ c.status }}
+            </span>
+        </div>
+        <p class="card-text text-muted small">{{ c.category | capfirst }} | {{ c.created_at }}</p>
+        <p>{{ c.description }}</p>
+    </div>
+</div>
+{% endfor %}
